@@ -1,0 +1,3291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسة أحمد إسماعيل حسن - نظام الإدارة المتكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a365d 0%, #2d6b9f 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+
+        .logo-header {
+            background: linear-gradient(135deg, #1a365d, #2d6b9f);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .logo-header i {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .logo-header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .logo-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: #f7fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #1a365d;
+        }
+
+        .auth-form {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2d6b9f;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #a0aec0;
+            cursor: pointer;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2d6b9f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .auth-btn:hover {
+            background: #1a365d;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #fc8181;
+        }
+
+        .success {
+            background: #c6f6d5;
+            color: #276749;
+            border: 1px solid #9ae6b4;
+        }
+
+        .auth-footer {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+            background: #f7fafc;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1a365d, #2d6b9f);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            transition: all 0.3s;
+        }
+
+        .main-content {
+            margin-right: 280px;
+            padding: 20px;
+            background: #f8f9fa;
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h3 {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .user-info {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .user-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-right: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-right-color: #4299e1;
+        }
+
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-right-color: #4299e1;
+            font-weight: 600;
+        }
+
+        .nav-item i {
+            margin-left: 10px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item span {
+            font-size: 15px;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 24px;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c53030;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon.students { background: #e3f2fd; color: #1976d2; }
+        .card-icon.teachers { background: #f3e5f5; color: #7b1fa2; }
+        .card-icon.subjects { background: #e8f5e8; color: #388e3c; }
+        .card-icon.attendance { background: #fff3e0; color: #f57c00; }
+
+        .card h3 {
+            font-size: 18px;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .card .card-footer {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-header h2 {
+            color: #2d3748;
+        }
+
+        .btn-primary {
+            background: #2d6b9f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1a365d;
+        }
+
+        .btn-secondary {
+            background: #718096;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .btn-success {
+            background: #38a169;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-success:hover {
+            background: #276749;
+        }
+
+        .btn-danger {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table thead {
+            background: #f7fafc;
+        }
+
+        table th {
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #2d3748;
+        }
+
+        table tr:hover {
+            background: #f7fafc;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: #2d3748;
+            font-size: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #718096;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Form Styles */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .nav-item span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-right: 70px;
+            }
+            
+            .sidebar-header h3,
+            .user-info {
+                display: none;
+            }
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+        }
+
+        .loading i {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #2d6b9f;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Badges */
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-success { background: #c6f6d5; color: #276749; }
+        .badge-warning { background: #feebc8; color: #9c4221; }
+        .badge-danger { background: #fed7d7; color: #c53030; }
+        .badge-info { background: #bee3f8; color: #2c5282; }
+
+        /* Hidden Fields */
+        .hidden-field {
+            display: none;
+        }
+        
+        .security-note {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .code-input-group {
+            position: relative;
+        }
+        
+        .code-input-group input {
+            padding-left: 40px;
+        }
+        
+        .code-input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #2d6b9f;
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="auth-container" class="auth-container">
+        <div class="auth-box">
+            <div class="logo-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>مدرسة أحمد إسماعيل حسن</h1>
+                <p>نظام الإدارة المدرسية المتكامل 2026</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showForm('login')">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                <button class="tab-btn" onclick="showForm('register')">
+                    <i class="fas fa-user-plus"></i> تسجيل جديد
+                </button>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <div id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="login-email" placeholder="أدخل بريدك الإلكتروني" value="admin@ahmed-ismail-school.edu.eg">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <div class="password-container">
+                        <input type="password" id="login-password" placeholder="أدخل كلمة المرور" value="Admin@2026">
+                        <button type="button" class="password-toggle" onclick="togglePassword('login')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> نوع المستخدم</label>
+                    <select id="login-role" onchange="toggleSecurityCodeField()">
+                        <option value="admin">مدير النظام</option>
+                        <option value="teacher">معلم</option>
+                        <option value="student">طالب</option>
+                    </select>
+                </div>
+
+                <!-- حقل رمز الأمان للمدير -->
+                <div id="admin-code-field" class="form-group hidden-field">
+                    <label><i class="fas fa-key"></i> رمز المدير</label>
+                    <div class="code-input-group">
+                        <i class="fas fa-shield-alt"></i>
+                        <input type="password" id="admin-code" placeholder="أدخل رمز المدير">
+                    </div>
+                    <p class="security-note">الرمز: EGYPT2026</p>
+                </div>
+
+                <!-- حقل رمز الأمان للمعلم -->
+                <div id="teacher-code-field" class="form-group hidden-field">
+                    <label><i class="fas fa-key"></i> رمز المعلم</label>
+                    <div class="code-input-group">
+                        <i class="fas fa-user-shield"></i>
+                        <input type="password" id="teacher-code" placeholder="أدخل رمز المعلم">
+                    </div>
+                    <p class="security-note">الرمز: TEACHER2026</p>
+                </div>
+
+                <button class="auth-btn" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+
+                <div id="login-message" class="message"></div>
+            </div>
+
+            <!-- نموذج التسجيل -->
+            <div id="register-form" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> نوع الحساب</label>
+                    <select id="register-role" onchange="updateRegistrationFields()">
+                        <option value="student">طالب</option>
+                        <option value="teacher">معلم</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> الاسم الكامل</label>
+                    <input type="text" id="register-name" placeholder="أدخل الاسم الكامل">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="register-email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <div class="password-container">
+                        <input type="password" id="register-password" placeholder="أدخل كلمة المرور (6 أحرف على الأقل)">
+                        <button type="button" class="password-toggle" onclick="togglePassword('register')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- حقل رمز المعلم للتسجيل -->
+                <div id="register-teacher-code-field" class="form-group hidden-field">
+                    <label><i class="fas fa-key"></i> رمز المعلم للتسجيل</label>
+                    <div class="code-input-group">
+                        <i class="fas fa-user-shield"></i>
+                        <input type="password" id="register-teacher-code" placeholder="أدخل رمز المعلم للتسجيل">
+                    </div>
+                    <p class="security-note">الرمز: TEACHER2026</p>
+                </div>
+
+                <div id="student-fields">
+                    <div class="form-group">
+                        <label><i class="fas fa-graduation-cap"></i> الصف الدراسي</label>
+                        <select id="student-grade">
+                            <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                            <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                            <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="teacher-fields" style="display: none;">
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> رقم الهوية</label>
+                        <input type="text" id="teacher-id" placeholder="أدخل رقم الهوية">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-briefcase"></i> التخصص</label>
+                        <input type="text" id="teacher-specialty" placeholder="أدخل تخصص المعلم">
+                    </div>
+                </div>
+
+                <button class="auth-btn" onclick="register()">
+                    <i class="fas fa-user-plus"></i> إنشاء الحساب
+                </button>
+
+                <div id="register-message" class="message"></div>
+            </div>
+
+            <div class="auth-footer">
+                <p>جميع الحقوق محفوظة © 2026 مدرسة أحمد إسماعيل حسن</p>
+                <p style="font-size: 12px; margin-top: 5px; color: #a0aec0;">نظام إدارة متكامل بأعلى معايير الأمان</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div id="dashboard" class="dashboard">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-school" style="font-size: 40px;"></i>
+                <h3>مدرسة أحمد إسماعيل حسن</h3>
+            </div>
+
+            <div class="user-info">
+                <h4 id="dashboard-username">مدير النظام</h4>
+                <p id="dashboard-role">مدير النظام</p>
+            </div>
+
+            <div class="nav-menu">
+                <a class="nav-item active" onclick="loadSection('dashboard')">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+                <a class="nav-item" onclick="loadSection('students')">
+                    <i class="fas fa-users"></i>
+                    <span>إدارة الطلاب</span>
+                </a>
+                <a class="nav-item" onclick="loadSection('teachers')">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>إدارة المعلمين</span>
+                </a>
+                <a class="nav-item" onclick="loadSection('subjects')">
+                    <i class="fas fa-book"></i>
+                    <span>المواد الدراسية</span>
+                </a>
+                <a class="nav-item" onclick="loadSection('grades')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>الدرجات والتقييمات</span>
+                </a>
+                <a class="nav-item" onclick="loadSection('attendance')">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>الحضور والغياب</span>
+                </a>
+                <a class="nav-item" onclick="loadSection('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>التقارير والإحصائيات</span>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>الإصدار 3.0.0</p>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="page-title">لوحة التحكم الرئيسية</h1>
+                <div class="user-actions">
+                    <button class="btn-secondary" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i> تحديث
+                    </button>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- أقسام المحتوى -->
+            <div id="content-sections">
+                <!-- القسم الرئيسي -->
+                <div id="dashboard-section" class="content-section active">
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <div class="card-icon students">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>إجمالي الطلاب</h3>
+                            <p id="total-students">0</p>
+                            <div class="card-footer">مسجلين في النظام</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon teachers">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3>إجمالي المعلمين</h3>
+                            <p id="total-teachers">0</p>
+                            <div class="card-footer">يعملون في المدرسة</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon subjects">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>المواد الدراسية</h3>
+                            <p id="total-subjects">0</p>
+                            <div class="card-footer">مادة في المنهج</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon attendance">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>نسبة الحضور</h3>
+                            <p id="attendance-rate">0%</p>
+                            <div class="card-footer">لليوم الدراسي</div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>آخر الطلاب المسجلين</h2>
+                            <button class="btn-primary" onclick="loadSection('students'); showAddStudentModal()">
+                                <i class="fas fa-user-plus"></i> إضافة طالب جديد
+                            </button>
+                        </div>
+                        <div class="loading" id="dashboard-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>جاري تحميل البيانات...</p>
+                        </div>
+                        <table id="recent-students-table" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>اسم الطالب</th>
+                                    <th>الصف الدراسي</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>تاريخ التسجيل</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-students-body">
+                                <!-- سيتم تعبئة البيانات ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- قسم إدارة الطلاب -->
+                <div id="students-section" class="content-section">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>إدارة الطلاب</h2>
+                            <div>
+                                <button class="btn-secondary" onclick="exportStudents()">
+                                    <i class="fas fa-file-export"></i> تصدير
+                                </button>
+                                <button class="btn-primary" onclick="showAddStudentModal()">
+                                    <i class="fas fa-user-plus"></i> إضافة طالب
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="loading" id="students-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>جاري تحميل بيانات الطلاب...</p>
+                        </div>
+                        <table id="students-table" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>اسم الطالب</th>
+                                    <th>الصف الدراسي</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>تاريخ الميلاد</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-body">
+                                <!-- سيتم تعبئة البيانات ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- قسم إدارة المعلمين -->
+                <div id="teachers-section" class="content-section">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>إدارة المعلمين</h2>
+                            <div>
+                                <button class="btn-secondary" onclick="exportTeachers()">
+                                    <i class="fas fa-file-export"></i> تصدير
+                                </button>
+                                <button class="btn-primary" onclick="showAddTeacherModal()">
+                                    <i class="fas fa-user-plus"></i> إضافة معلم
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="loading" id="teachers-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>جاري تحميل بيانات المعلمين...</p>
+                        </div>
+                        <table id="teachers-table" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>اسم المعلم</th>
+                                    <th>التخصص</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>تاريخ التعيين</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachers-body">
+                                <!-- سيتم تعبئة البيانات ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- قسم المواد الدراسية -->
+                <div id="subjects-section" class="content-section">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>المواد الدراسية</h2>
+                            <button class="btn-primary" onclick="showAddSubjectModal()">
+                                <i class="fas fa-book-medical"></i> إضافة مادة
+                            </button>
+                        </div>
+
+                        <div class="loading" id="subjects-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>جاري تحميل المواد الدراسية...</p>
+                        </div>
+                        <table id="subjects-table" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>اسم المادة</th>
+                                    <th>الصف الدراسي</th>
+                                    <th>المعلم المسؤول</th>
+                                    <th>عدد الحصص</th>
+                                    <th>الدرجة الكاملة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjects-body">
+                                <!-- سيتم تعبئة البيانات ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- قسم الدرجات والتقييمات -->
+                <div id="grades-section" class="content-section">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>الدرجات والتقييمات</h2>
+                            <button class="btn-primary" onclick="showAddGradeModal()">
+                                <i class="fas fa-plus"></i> إضافة درجة
+                            </button>
+                        </div>
+
+                        <div class="loading" id="grades-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>جاري تحميل الدرجات...</p>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>اختر الصف</label>
+                                <select id="grade-class-filter" onchange="filterGrades()">
+                                    <option value="all">جميع الصفوف</option>
+                                    <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                                    <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                                    <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>اختر المادة</label>
+                                <select id="grade-subject-filter" onchange="filterGrades()">
+                                    <option value="all">جميع المواد</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <table id="grades-table" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>اسم الطالب</th>
+                                    <th>المادة</th>
+                                    <th>نوع التقييم</th>
+                                    <th>الدرجة</th>
+                                    <th>الدرجة الكاملة</th>
+                                    <th>النسبة</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grades-body">
+                                <!-- سيتم تعبئة البيانات ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- قسم الحضور والغياب -->
+                <div id="attendance-section" class="content-section">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>الحضور والغياب</h2>
+                            <div>
+                                <button class="btn-secondary" onclick="showAttendanceReport()">
+                                    <i class="fas fa-chart-pie"></i> تقرير الحضور
+                                </button>
+                                <button class="btn-primary" onclick="takeAttendance()">
+                                    <i class="fas fa-calendar-plus"></i> تسجيل حضور جديد
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>التاريخ</label>
+                                <input type="date" id="attendance-date" onchange="loadAttendance()">
+                            </div>
+                            <div class="form-group">
+                                <label>اختر الصف</label>
+                                <select id="attendance-class" onchange="loadAttendance()">
+                                    <option value="all">جميع الصفوف</option>
+                                    <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                                    <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                                    <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="loading" id="attendance-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>جاري تحميل سجلات الحضور...</p>
+                        </div>
+                        <table id="attendance-table" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>اسم الطالب</th>
+                                    <th>الصف</th>
+                                    <th>التاريخ</th>
+                                    <th>الحصة</th>
+                                    <th>الحالة</th>
+                                    <th>ملاحظات</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-body">
+                                <!-- سيتم تعبئة البيانات ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- قسم التقارير والإحصائيات -->
+                <div id="reports-section" class="content-section">
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <div class="card-icon students">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>متوسط درجات الطلاب</h3>
+                            <p id="avg-grade">0%</p>
+                            <div class="card-footer">للفصل الدراسي</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon teachers">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h3>المعلمين النشطين</h3>
+                            <p id="active-teachers">0</p>
+                            <div class="card-footer">يقدمون دروسهم</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon subjects">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <h3>نسبة النجاح</h3>
+                            <p id="success-rate">0%</p>
+                            <div class="card-footer">في الامتحانات</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon attendance">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>نسبة الحضور الشهرية</h3>
+                            <p id="monthly-attendance">0%</p>
+                            <div class="card-footer">لشهر الحالي</div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>أفضل 10 طلاب</h2>
+                            <button class="btn-secondary" onclick="generateReport()">
+                                <i class="fas fa-print"></i> طباعة التقرير
+                            </button>
+                        </div>
+                        <div class="loading" id="reports-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>جاري تحميل التقارير...</p>
+                        </div>
+                        <table id="top-students-table" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>الترتيب</th>
+                                    <th>اسم الطالب</th>
+                                    <th>الصف</th>
+                                    <th>المعدل التراكمي</th>
+                                    <th>نسبة الحضور</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-students-body">
+                                <!-- سيتم تعبئة البيانات ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نماذج الإضافة والتعديل -->
+    
+    <!-- نموذج إضافة طالب -->
+    <div id="add-student-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة طالب جديد</h3>
+                <button class="modal-close" onclick="closeModal('add-student-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="new-student-name" placeholder="اسم الطالب ثلاثي">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="new-student-email" placeholder="البريد الإلكتروني">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="new-student-phone" placeholder="رقم الهاتف">
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ الميلاد</label>
+                        <input type="date" id="new-student-birthdate">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الصف الدراسي</label>
+                        <select id="new-student-grade">
+                            <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                            <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                            <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الجنس</label>
+                        <select id="new-student-gender">
+                            <option value="ذكر">ذكر</option>
+                            <option value="أنثى">أنثى</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>عنوان السكن</label>
+                    <textarea id="new-student-address" rows="2" placeholder="عنوان السكن"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('add-student-modal')">إلغاء</button>
+                <button class="btn-primary" onclick="saveStudent()">حفظ الطالب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة معلم -->
+    <div id="add-teacher-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة معلم جديد</h3>
+                <button class="modal-close" onclick="closeModal('add-teacher-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="new-teacher-name" placeholder="اسم المعلم ثلاثي">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="new-teacher-email" placeholder="البريد الإلكتروني">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="new-teacher-phone" placeholder="رقم الهاتف">
+                    </div>
+                    <div class="form-group">
+                        <label>التخصص</label>
+                        <input type="text" id="new-teacher-specialization" placeholder="التخصص العلمي">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>المؤهل العلمي</label>
+                        <select id="new-teacher-qualification">
+                            <option value="بكالوريوس">بكالوريوس</option>
+                            <option value="ماجستير">ماجستير</option>
+                            <option value="دكتوراه">دكتوراه</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ التعيين</label>
+                        <input type="date" id="new-teacher-hire-date">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>العنوان</label>
+                    <textarea id="new-teacher-address" rows="2" placeholder="العنوان"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('add-teacher-modal')">إلغاء</button>
+                <button class="btn-primary" onclick="saveTeacher()">حفظ المعلم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة مادة -->
+    <div id="add-subject-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة مادة دراسية</h3>
+                <button class="modal-close" onclick="closeModal('add-subject-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المادة</label>
+                        <input type="text" id="new-subject-name" placeholder="اسم المادة">
+                    </div>
+                    <div class="form-group">
+                        <label>الصف الدراسي</label>
+                        <select id="new-subject-grade">
+                            <option value="جميع الصفوف">جميع الصفوف</option>
+                            <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                            <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                            <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>المعلم المسؤول</label>
+                        <select id="new-subject-teacher">
+                            <option value="">اختر المعلم</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الحصص أسبوعياً</label>
+                        <input type="number" id="new-subject-hours" min="1" max="10" value="3">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الدرجة الكاملة</label>
+                        <input type="number" id="new-subject-total-grade" min="0" max="200" value="100">
+                    </div>
+                    <div class="form-group">
+                        <label>نسبة النجاح (%)</label>
+                        <input type="number" id="new-subject-pass-grade" min="0" max="100" value="50">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>وصف المادة</label>
+                    <textarea id="new-subject-description" rows="2" placeholder="وصف مختصر للمادة"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('add-subject-modal')">إلغاء</button>
+                <button class="btn-primary" onclick="saveSubject()">حفظ المادة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة درجة -->
+    <div id="add-grade-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة درجة جديدة</h3>
+                <button class="modal-close" onclick="closeModal('add-grade-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الطالب</label>
+                        <select id="new-grade-student">
+                            <option value="">اختر الطالب</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المادة</label>
+                        <select id="new-grade-subject">
+                            <option value="">اختر المادة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>نوع التقييم</label>
+                        <select id="new-grade-type">
+                            <option value="اختبار">اختبار</option>
+                            <option value="امتحان">امتحان</option>
+                            <option value="مشروع">مشروع</option>
+                            <option value="واجب">واجب</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>التاريخ</label>
+                        <input type="date" id="new-grade-date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الدرجة المتحصل عليها</label>
+                        <input type="number" id="new-grade-score" min="0" max="100" placeholder="الدرجة">
+                    </div>
+                    <div class="form-group">
+                        <label>الدرجة الكاملة</label>
+                        <input type="number" id="new-grade-total" min="0" max="100" value="100" placeholder="الدرجة الكاملة">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea id="new-grade-notes" rows="2" placeholder="ملاحظات إضافية"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('add-grade-modal')">إلغاء</button>
+                <button class="btn-primary" onclick="saveGrade()">حفظ الدرجة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج تسجيل حضور -->
+    <div id="add-attendance-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تسجيل حضور جديد</h3>
+                <button class="modal-close" onclick="closeModal('add-attendance-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التاريخ</label>
+                        <input type="date" id="new-attendance-date" value="<?php echo date('Y-m-d'); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label>الصف الدراسي</label>
+                        <select id="new-attendance-class">
+                            <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                            <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                            <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الحصة</label>
+                        <select id="new-attendance-period">
+                            <option value="1">الحصة الأولى</option>
+                            <option value="2">الحصة الثانية</option>
+                            <option value="3">الحصة الثالثة</option>
+                            <option value="4">الحصة الرابعة</option>
+                            <option value="5">الحصة الخامسة</option>
+                            <option value="6">الحصة السادسة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المادة</label>
+                        <select id="new-attendance-subject">
+                            <option value="">اختر المادة</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="attendance-students-list">
+                    <!-- سيتم تعبئة قائمة الطلاب ديناميكياً -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('add-attendance-modal')">إلغاء</button>
+                <button class="btn-primary" onclick="saveAttendance()">حفظ الحضور</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        // تهيئة Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDuLejNGM9xH6ikd4QqpDxMstCfJ0fgcxQ",
+            authDomain: "school-data-ba98e.firebaseapp.com",
+            databaseURL: "https://school-data-ba98e-default-rtdb.firebaseio.com",
+            projectId: "school-data-ba98e",
+            storageBucket: "school-data-ba98e.firebasestorage.app",
+            messagingSenderId: "283403401812",
+            appId: "1:283403401812:web:96eff9773ba93863abcbc1"
+        };
+
+        // تهيئة التطبيق
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const database = firebase.database();
+
+        // متغيرات عامة
+        let currentUser = null;
+        let studentsData = [];
+        let teachersData = [];
+        let subjectsData = [];
+        let gradesData = [];
+        let attendanceData = [];
+
+        // الرموز السرية الثابتة
+        const SECURITY_CODES = {
+            ADMIN: 'EGYPT2026',
+            TEACHER: 'TEACHER2026'
+        };
+
+        // عرض النموذج المطلوب
+        function showForm(formType) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            if (formType === 'login') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+                updateRegistrationFields();
+            }
+        }
+
+        // تحديث حقول التسجيل بناءً على الدور
+        function updateRegistrationFields() {
+            const role = document.getElementById('register-role').value;
+            const studentFields = document.getElementById('student-fields');
+            const teacherFields = document.getElementById('teacher-fields');
+            const teacherCodeField = document.getElementById('register-teacher-code-field');
+            
+            studentFields.style.display = role === 'student' ? 'block' : 'none';
+            teacherFields.style.display = role === 'teacher' ? 'block' : 'none';
+            teacherCodeField.style.display = role === 'teacher' ? 'block' : 'none';
+        }
+
+        // إضافة مستمع لتغيير دور التسجيل
+        document.getElementById('register-role').addEventListener('change', updateRegistrationFields);
+
+        // تبديل عرض كلمة المرور
+        function togglePassword(formType) {
+            const passwordField = formType === 'login' 
+                ? document.getElementById('login-password')
+                : document.getElementById('register-password');
+            
+            const toggleBtn = passwordField.parentNode.querySelector('.password-toggle i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleBtn.className = 'fas fa-eye-slash';
+            } else {
+                passwordField.type = 'password';
+                toggleBtn.className = 'fas fa-eye';
+            }
+        }
+
+        // عرض/إخفاء حقول الرموز الأمنية عند تسجيل الدخول
+        function toggleSecurityCodeField() {
+            const role = document.getElementById('login-role').value;
+            const adminCodeField = document.getElementById('admin-code-field');
+            const teacherCodeField = document.getElementById('teacher-code-field');
+            
+            // إخفاء جميع الحقول أولاً
+            adminCodeField.classList.add('hidden-field');
+            teacherCodeField.classList.add('hidden-field');
+            
+            // إظهار الحقل المناسب بناءً على الدور
+            if (role === 'admin') {
+                adminCodeField.classList.remove('hidden-field');
+            } else if (role === 'teacher') {
+                teacherCodeField.classList.remove('hidden-field');
+            }
+        }
+
+        // التحقق من الرمز السري
+        function verifySecurityCode(role, enteredCode) {
+            if (role === 'admin' && enteredCode === SECURITY_CODES.ADMIN) {
+                return true;
+            } else if (role === 'teacher' && enteredCode === SECURITY_CODES.TEACHER) {
+                return true;
+            } else if (role === 'student') {
+                return true;
+            }
+            return false;
+        }
+
+        // عرض رسالة
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `message ${type}`;
+            element.style.display = 'block';
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+
+        // تسجيل الدخول - مع التحقق من الرموز
+        async function login() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const role = document.getElementById('login-role').value;
+            const adminCode = document.getElementById('admin-code') ? document.getElementById('admin-code').value : '';
+            const teacherCode = document.getElementById('teacher-code') ? document.getElementById('teacher-code').value : '';
+
+            if (!email || !password) {
+                showMessage('login-message', 'يرجى ملء جميع الحقول', 'error');
+                return;
+            }
+
+            let securityCodeValid = false;
+            
+            if (role === 'admin') {
+                if (!adminCode) {
+                    showMessage('login-message', 'يرجى إدخال رمز المدير', 'error');
+                    return;
+                }
+                securityCodeValid = verifySecurityCode('admin', adminCode);
+            } else if (role === 'teacher') {
+                if (!teacherCode) {
+                    showMessage('login-message', 'يرجى إدخال رمز المعلم', 'error');
+                    return;
+                }
+                securityCodeValid = verifySecurityCode('teacher', teacherCode);
+            } else if (role === 'student') {
+                securityCodeValid = true;
+            }
+
+            if (!securityCodeValid) {
+                showMessage('login-message', 'الرمز السري غير صحيح', 'error');
+                return;
+            }
+
+            try {
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                const userRef = database.ref('users/' + user.uid);
+                const snapshot = await userRef.once('value');
+                const userData = snapshot.val();
+                
+                if (!userData) {
+                    const newUserData = {
+                        uid: user.uid,
+                        email: user.email,
+                        name: role === 'admin' ? "مدير النظام" : "مستخدم جديد",
+                        role: role,
+                        createdAt: new Date().toISOString(),
+                        isActive: true,
+                        lastLogin: new Date().toISOString()
+                    };
+                    
+                    await userRef.set(newUserData);
+                    currentUser = newUserData;
+                } else {
+                    await userRef.update({
+                        lastLogin: new Date().toISOString()
+                    });
+                    
+                    if (userData.role !== role) {
+                        throw new Error('دور المستخدم لا يتطابق');
+                    }
+                    
+                    currentUser = userData;
+                }
+                
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                showDashboard();
+
+            } catch (error) {
+                console.error('خطأ في تسجيل الدخول:', error);
+                let errorMessage = 'خطأ في البريد الإلكتروني أو كلمة المرور';
+                
+                if (error.message === 'دور المستخدم لا يتطابق') {
+                    errorMessage = 'دور المستخدم لا يتطابق مع الرمز المدخل';
+                } else if (error.code === 'auth/user-not-found') {
+                    errorMessage = 'المستخدم غير موجود';
+                } else if (error.code === 'auth/wrong-password') {
+                    errorMessage = 'كلمة المرور غير صحيحة';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'البريد الإلكتروني غير صالح';
+                }
+                
+                showMessage('login-message', errorMessage, 'error');
+            }
+        }
+
+        // التسجيل - مع التحقق من رموز المعلمين
+        async function register() {
+            const role = document.getElementById('register-role').value;
+            const name = document.getElementById('register-name').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            const teacherCode = document.getElementById('register-teacher-code') ? document.getElementById('register-teacher-code').value : '';
+            const teacherId = document.getElementById('teacher-id') ? document.getElementById('teacher-id').value.trim() : '';
+            const teacherSpecialty = document.getElementById('teacher-specialty') ? document.getElementById('teacher-specialty').value.trim() : '';
+            const grade = document.getElementById('student-grade') ? document.getElementById('student-grade').value : '';
+
+            if (!name || !email || !password) {
+                showMessage('register-message', 'يرجى ملء جميع الحقول', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage('register-message', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+                return;
+            }
+
+            if (role === 'teacher') {
+                if (!teacherCode) {
+                    showMessage('register-message', 'يرجى إدخال رمز المعلم', 'error');
+                    return;
+                }
+                
+                if (teacherCode !== SECURITY_CODES.TEACHER) {
+                    showMessage('register-message', 'رمز المعلم غير صحيح', 'error');
+                    return;
+                }
+                
+                if (!teacherId || !teacherSpecialty) {
+                    showMessage('register-message', 'يرجى ملء جميع بيانات المعلم', 'error');
+                    return;
+                }
+            }
+
+            if (role === 'student' && !grade) {
+                showMessage('register-message', 'يرجى اختيار الصف الدراسي', 'error');
+                return;
+            }
+
+            try {
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                const userData = {
+                    uid: user.uid,
+                    email: email,
+                    name: name,
+                    role: role,
+                    createdAt: new Date().toISOString(),
+                    isActive: true,
+                    lastLogin: new Date().toISOString()
+                };
+
+                if (role === 'student') {
+                    userData.grade = grade;
+                    userData.studentId = `ST${Date.now().toString().slice(-6)}`;
+                    userData.phone = '';
+                    userData.birthdate = '';
+                    userData.gender = 'ذكر';
+                    userData.address = '';
+                    
+                    await database.ref('students/' + user.uid).set(userData);
+                } else if (role === 'teacher') {
+                    userData.teacherId = teacherId || `TC${Date.now().toString().slice(-6)}`;
+                    userData.specialization = teacherSpecialty;
+                    userData.qualification = 'بكالوريوس';
+                    userData.hireDate = new Date().toISOString().split('T')[0];
+                    userData.phone = '';
+                    userData.address = '';
+                    
+                    await database.ref('teachers/' + user.uid).set(userData);
+                }
+
+                await database.ref('users/' + user.uid).set(userData);
+                
+                currentUser = {
+                    uid: user.uid,
+                    email: user.email,
+                    name: name,
+                    role: role
+                };
+                
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                showDashboard();
+
+            } catch (error) {
+                console.error('خطأ في التسجيل:', error);
+                let errorMessage = 'حدث خطأ أثناء إنشاء الحساب';
+                
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMessage = 'هذا البريد الإلكتروني مستخدم بالفعل';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'البريد الإلكتروني غير صالح';
+                } else if (error.code === 'auth/weak-password') {
+                    errorMessage = 'كلمة المرور ضعيفة جداً';
+                }
+                
+                showMessage('register-message', errorMessage, 'error');
+            }
+        }
+
+        // عرض لوحة التحكم
+        function showDashboard() {
+            document.getElementById('auth-container').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            document.getElementById('dashboard-username').textContent = currentUser.name || currentUser.email;
+            document.getElementById('dashboard-role').textContent = 
+                currentUser.role === 'admin' ? 'مدير النظام' : 
+                currentUser.role === 'teacher' ? 'معلم' : 'طالب';
+            
+            loadDashboardData();
+            setupPermissions();
+        }
+
+        // إعداد صلاحيات المستخدم
+        function setupPermissions() {
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                const section = item.getAttribute('onclick');
+                if (section) {
+                    const sectionMatch = section.match(/loadSection\('(\w+)'\)/);
+                    if (sectionMatch) {
+                        const sectionName = sectionMatch[1];
+                        
+                        if (currentUser.role === 'student') {
+                            if (!['dashboard', 'grades', 'attendance'].includes(sectionName)) {
+                                item.style.display = 'none';
+                            }
+                        } else if (currentUser.role === 'teacher') {
+                            if (sectionName === 'teachers') {
+                                item.style.display = 'none';
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // تحميل بيانات لوحة التحكم
+        async function loadDashboardData() {
+            try {
+                document.getElementById('dashboard-loading').style.display = 'block';
+                
+                // تحميل عدد الطلاب
+                const studentsSnapshot = await database.ref('students').once('value');
+                const students = studentsSnapshot.val() || {};
+                studentsData = Object.values(students);
+                document.getElementById('total-students').textContent = studentsData.length;
+
+                // تحميل عدد المعلمين
+                const teachersSnapshot = await database.ref('teachers').once('value');
+                const teachers = teachersSnapshot.val() || {};
+                teachersData = Object.values(teachers);
+                document.getElementById('total-teachers').textContent = teachersData.length;
+
+                // تحميل عدد المواد
+                const subjectsSnapshot = await database.ref('subjects').once('value');
+                const subjects = subjectsSnapshot.val() || {};
+                subjectsData = Object.values(subjects);
+                document.getElementById('total-subjects').textContent = subjectsData.length;
+
+                // حساب نسبة الحضور
+                const attendanceSnapshot = await database.ref('attendance').once('value');
+                const attendance = attendanceSnapshot.val() || {};
+                attendanceData = Object.values(attendance);
+                
+                if (attendanceData.length > 0) {
+                    const presentCount = attendanceData.filter(a => a.status === 'حاضر').length;
+                    const attendanceRate = Math.round((presentCount / attendanceData.length) * 100);
+                    document.getElementById('attendance-rate').textContent = attendanceRate + '%';
+                } else {
+                    document.getElementById('attendance-rate').textContent = '0%';
+                }
+
+                // عرض آخر الطلاب المسجلين
+                displayRecentStudents();
+
+                document.getElementById('dashboard-loading').style.display = 'none';
+                document.getElementById('recent-students-table').style.display = 'table';
+
+            } catch (error) {
+                console.error('خطأ في تحميل البيانات:', error);
+                document.getElementById('dashboard-loading').innerHTML = 
+                    '<p style="color: #e53e3e;">خطأ في تحميل البيانات</p>';
+            }
+        }
+
+        // عرض آخر الطلاب المسجلين
+        function displayRecentStudents() {
+            const tbody = document.getElementById('recent-students-body');
+            tbody.innerHTML = '';
+            
+            const recentStudents = [...studentsData]
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 5);
+            
+            recentStudents.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${student.name || 'غير محدد'}</td>
+                    <td><span class="badge badge-info">${student.grade || 'غير محدد'}</span></td>
+                    <td>${student.email}</td>
+                    <td>${formatDate(student.createdAt)}</td>
+                    <td><span class="badge ${student.isActive ? 'badge-success' : 'badge-danger'}">
+                        ${student.isActive ? 'نشط' : 'غير نشط'}
+                    </span></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // تنسيق التاريخ
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('ar-EG');
+            } catch {
+                return 'غير محدد';
+            }
+        }
+
+        // تحميل قسم معين
+        function loadSection(sectionId) {
+            if (currentUser.role === 'student' && !['dashboard', 'grades', 'attendance'].includes(sectionId)) {
+                alert('ليس لديك صلاحية للوصول إلى هذا القسم');
+                return;
+            }
+            
+            if (currentUser.role === 'teacher' && sectionId === 'teachers') {
+                alert('ليس لديك صلاحية للوصول إلى هذا القسم');
+                return;
+            }
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const navItem = document.querySelector(`.nav-item[onclick*="${sectionId}"]`);
+            if (navItem) {
+                navItem.classList.add('active');
+            }
+            
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const targetSection = document.getElementById(`${sectionId}-section`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            updatePageTitle(sectionId);
+            
+            switch(sectionId) {
+                case 'students':
+                    loadStudents();
+                    break;
+                case 'teachers':
+                    loadTeachers();
+                    break;
+                case 'subjects':
+                    loadSubjects();
+                    break;
+                case 'grades':
+                    loadGrades();
+                    break;
+                case 'attendance':
+                    loadAttendance();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+            }
+        }
+
+        // تحديث عنوان الصفحة
+        function updatePageTitle(sectionId) {
+            const titles = {
+                'dashboard': 'لوحة التحكم الرئيسية',
+                'students': 'إدارة الطلاب',
+                'teachers': 'إدارة المعلمين',
+                'subjects': 'المواد الدراسية',
+                'grades': 'الدرجات والتقييمات',
+                'attendance': 'الحضور والغياب',
+                'reports': 'التقارير والإحصائيات'
+            };
+            
+            document.getElementById('page-title').textContent = titles[sectionId] || 'لوحة التحكم';
+        }
+
+        // تحميل بيانات الطلاب
+        async function loadStudents() {
+            try {
+                document.getElementById('students-loading').style.display = 'block';
+                document.getElementById('students-table').style.display = 'none';
+                
+                const snapshot = await database.ref('students').once('value');
+                const students = snapshot.val() || {};
+                studentsData = Object.values(students);
+                
+                displayStudents(studentsData);
+                
+                document.getElementById('students-loading').style.display = 'none';
+                document.getElementById('students-table').style.display = 'table';
+                
+            } catch (error) {
+                console.error('خطأ في تحميل الطلاب:', error);
+                document.getElementById('students-loading').innerHTML = 
+                    '<p style="color: #e53e3e;">خطأ في تحميل بيانات الطلاب</p>';
+            }
+        }
+
+        // عرض الطلاب في الجدول
+        function displayStudents(students) {
+            const tbody = document.getElementById('students-body');
+            tbody.innerHTML = '';
+            
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <strong>${student.name || 'غير محدد'}</strong>
+                        ${student.studentId ? `<br><small>${student.studentId}</small>` : ''}
+                    </td>
+                    <td><span class="badge badge-info">${student.grade || 'غير محدد'}</span></td>
+                    <td>${student.email || 'غير محدد'}</td>
+                    <td>${student.phone || 'غير محدد'}</td>
+                    <td>${student.birthdate ? formatDate(student.birthdate) : 'غير محدد'}</td>
+                    <td>
+                        <span class="badge ${student.isActive ? 'badge-success' : 'badge-danger'}">
+                            ${student.isActive ? 'نشط' : 'غير نشط'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-secondary" onclick="editStudent('${student.uid}')">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button class="btn-danger" onclick="deleteStudent('${student.uid}', '${student.name}')">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // تحميل بيانات المعلمين
+        async function loadTeachers() {
+            try {
+                document.getElementById('teachers-loading').style.display = 'block';
+                document.getElementById('teachers-table').style.display = 'none';
+                
+                const snapshot = await database.ref('teachers').once('value');
+                const teachers = snapshot.val() || {};
+                teachersData = Object.values(teachers);
+                
+                displayTeachers(teachersData);
+                
+                document.getElementById('teachers-loading').style.display = 'none';
+                document.getElementById('teachers-table').style.display = 'table';
+                
+            } catch (error) {
+                console.error('خطأ في تحميل المعلمين:', error);
+                document.getElementById('teachers-loading').innerHTML = 
+                    '<p style="color: #e53e3e;">خطأ في تحميل بيانات المعلمين</p>';
+            }
+        }
+
+        // عرض المعلمين في الجدول
+        function displayTeachers(teachers) {
+            const tbody = document.getElementById('teachers-body');
+            tbody.innerHTML = '';
+            
+            teachers.forEach((teacher, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <strong>${teacher.name || 'غير محدد'}</strong>
+                        ${teacher.teacherId ? `<br><small>${teacher.teacherId}</small>` : ''}
+                    </td>
+                    <td>${teacher.specialization || 'غير محدد'}</td>
+                    <td>${teacher.email || 'غير محدد'}</td>
+                    <td>${teacher.phone || 'غير محدد'}</td>
+                    <td>${teacher.hireDate ? formatDate(teacher.hireDate) : 'غير محدد'}</td>
+                    <td>
+                        <span class="badge ${teacher.isActive ? 'badge-success' : 'badge-danger'}">
+                            ${teacher.isActive ? 'نشط' : 'غير نشط'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-secondary" onclick="editTeacher('${teacher.uid}')">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button class="btn-danger" onclick="deleteTeacher('${teacher.uid}', '${teacher.name}')">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // تحميل بيانات المواد الدراسية
+        async function loadSubjects() {
+            try {
+                document.getElementById('subjects-loading').style.display = 'block';
+                document.getElementById('subjects-table').style.display = 'none';
+                
+                const snapshot = await database.ref('subjects').once('value');
+                const subjects = snapshot.val() || {};
+                subjectsData = Object.values(subjects);
+                
+                displaySubjects(subjectsData);
+                
+                document.getElementById('subjects-loading').style.display = 'none';
+                document.getElementById('subjects-table').style.display = 'table';
+                
+            } catch (error) {
+                console.error('خطأ في تحميل المواد:', error);
+                document.getElementById('subjects-loading').innerHTML = 
+                    '<p style="color: #e53e3e;">خطأ في تحميل المواد الدراسية</p>';
+            }
+        }
+
+        // عرض المواد الدراسية في الجدول
+        function displaySubjects(subjects) {
+            const tbody = document.getElementById('subjects-body');
+            tbody.innerHTML = '';
+            
+            subjects.forEach((subject, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${subject.name || 'غير محدد'}</strong></td>
+                    <td><span class="badge badge-info">${subject.grade || 'جميع الصفوف'}</span></td>
+                    <td>${subject.teacherName || 'غير محدد'}</td>
+                    <td>${subject.hours || 0}</td>
+                    <td>${subject.totalGrade || 0}</td>
+                    <td>
+                        <button class="btn-secondary" onclick="editSubject('${subject.id}')">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button class="btn-danger" onclick="deleteSubject('${subject.id}', '${subject.name}')">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // تحميل بيانات الدرجات
+        async function loadGrades() {
+            try {
+                document.getElementById('grades-loading').style.display = 'block';
+                document.getElementById('grades-table').style.display = 'none';
+                
+                const snapshot = await database.ref('grades').once('value');
+                const grades = snapshot.val() || {};
+                gradesData = Object.values(grades);
+                
+                // تحميل قائمة المواد للفلترة
+                await loadSubjectsForFilter();
+                
+                displayGrades(gradesData);
+                
+                document.getElementById('grades-loading').style.display = 'none';
+                document.getElementById('grades-table').style.display = 'table';
+                
+            } catch (error) {
+                console.error('خطأ في تحميل الدرجات:', error);
+                document.getElementById('grades-loading').innerHTML = 
+                    '<p style="color: #e53e3e;">خطأ في تحميل الدرجات</p>';
+            }
+        }
+
+        // تحميل المواد للفلترة
+        async function loadSubjectsForFilter() {
+            try {
+                const snapshot = await database.ref('subjects').once('value');
+                const subjects = snapshot.val() || {};
+                const select = document.getElementById('grade-subject-filter');
+                select.innerHTML = '<option value="all">جميع المواد</option>';
+                
+                Object.values(subjects).forEach(subject => {
+                    const option = document.createElement('option');
+                    option.value = subject.id;
+                    option.textContent = subject.name;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('خطأ في تحميل المواد:', error);
+            }
+        }
+
+        // فلترة الدرجات
+        function filterGrades() {
+            const classFilter = document.getElementById('grade-class-filter').value;
+            const subjectFilter = document.getElementById('grade-subject-filter').value;
+            
+            let filteredGrades = gradesData;
+            
+            if (classFilter !== 'all') {
+                filteredGrades = filteredGrades.filter(grade => grade.class === classFilter);
+            }
+            
+            if (subjectFilter !== 'all') {
+                filteredGrades = filteredGrades.filter(grade => grade.subjectId === subjectFilter);
+            }
+            
+            displayGrades(filteredGrades);
+        }
+
+        // عرض الدرجات في الجدول
+        function displayGrades(grades) {
+            const tbody = document.getElementById('grades-body');
+            tbody.innerHTML = '';
+            
+            grades.forEach((grade, index) => {
+                const percentage = grade.total > 0 ? Math.round((grade.score / grade.total) * 100) : 0;
+                const percentageColor = percentage >= 85 ? 'badge-success' : 
+                                      percentage >= 60 ? 'badge-warning' : 'badge-danger';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${grade.studentName || 'غير محدد'}</strong></td>
+                    <td>${grade.subjectName || 'غير محدد'}</td>
+                    <td><span class="badge badge-info">${grade.type || 'غير محدد'}</span></td>
+                    <td><strong>${grade.score || 0}</strong></td>
+                    <td>${grade.total || 0}</td>
+                    <td><span class="badge ${percentageColor}">${percentage}%</span></td>
+                    <td>${grade.date ? formatDate(grade.date) : 'غير محدد'}</td>
+                    <td>
+                        <button class="btn-secondary" onclick="editGrade('${grade.id}')">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button class="btn-danger" onclick="deleteGrade('${grade.id}')">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // تحميل بيانات الحضور
+        async function loadAttendance() {
+            try {
+                document.getElementById('attendance-loading').style.display = 'block';
+                document.getElementById('attendance-table').style.display = 'none';
+                
+                const date = document.getElementById('attendance-date').value;
+                const classFilter = document.getElementById('attendance-class').value;
+                
+                const snapshot = await database.ref('attendance').once('value');
+                const attendance = snapshot.val() || {};
+                let attendanceList = Object.values(attendance);
+                
+                // تطبيق الفلاتر
+                if (date) {
+                    attendanceList = attendanceList.filter(a => a.date === date);
+                }
+                
+                if (classFilter !== 'all') {
+                    attendanceList = attendanceList.filter(a => a.class === classFilter);
+                }
+                
+                attendanceData = attendanceList;
+                
+                displayAttendance(attendanceData);
+                
+                document.getElementById('attendance-loading').style.display = 'none';
+                document.getElementById('attendance-table').style.display = 'table';
+                
+            } catch (error) {
+                console.error('خطأ في تحميل الحضور:', error);
+                document.getElementById('attendance-loading').innerHTML = 
+                    '<p style="color: #e53e3e;">خطأ في تحميل سجلات الحضور</p>';
+            }
+        }
+
+        // عرض بيانات الحضور في الجدول
+        function displayAttendance(attendanceRecords) {
+            const tbody = document.getElementById('attendance-body');
+            tbody.innerHTML = '';
+            
+            attendanceRecords.forEach((record, index) => {
+                const statusBadge = {
+                    'حاضر': 'badge-success',
+                    'غائب': 'badge-danger',
+                    'متأخر': 'badge-warning',
+                    'إجازة': 'badge-info'
+                }[record.status] || 'badge-secondary';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${record.studentName || 'غير محدد'}</strong></td>
+                    <td><span class="badge badge-info">${record.class || 'غير محدد'}</span></td>
+                    <td>${record.date || 'غير محدد'}</td>
+                    <td>${record.period || 1}</td>
+                    <td><span class="badge ${statusBadge}">${record.status || 'غير محدد'}</span></td>
+                    <td>${record.notes || 'لا توجد ملاحظات'}</td>
+                    <td>
+                        <button class="btn-secondary" onclick="editAttendance('${record.id}')">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button class="btn-danger" onclick="deleteAttendance('${record.id}')">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // تحميل التقارير
+        async function loadReports() {
+            try {
+                document.getElementById('reports-loading').style.display = 'block';
+                
+                // حساب متوسط الدرجات
+                const gradesSnapshot = await database.ref('grades').once('value');
+                const grades = gradesSnapshot.val() || {};
+                const gradesList = Object.values(grades);
+                
+                if (gradesList.length > 0) {
+                    const totalScores = gradesList.reduce((sum, grade) => sum + (grade.score || 0), 0);
+                    const totalMax = gradesList.reduce((sum, grade) => sum + (grade.total || 0), 0);
+                    const avgPercentage = totalMax > 0 ? Math.round((totalScores / totalMax) * 100) : 0;
+                    document.getElementById('avg-grade').textContent = avgPercentage + '%';
+                }
+                
+                // حساب نسبة النجاح
+                const successRate = gradesList.filter(g => (g.score / g.total) >= 0.5).length / gradesList.length * 100;
+                document.getElementById('success-rate').textContent = Math.round(successRate) + '%';
+                
+                // حساب نسبة الحضور الشهرية
+                const today = new Date();
+                const firstDay = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0];
+                const attendanceSnapshot = await database.ref('attendance').once('value');
+                const attendance = attendanceSnapshot.val() || {};
+                const monthlyAttendance = Object.values(attendance).filter(a => a.date >= firstDay);
+                
+                if (monthlyAttendance.length > 0) {
+                    const presentCount = monthlyAttendance.filter(a => a.status === 'حاضر').length;
+                    const monthlyRate = Math.round((presentCount / monthlyAttendance.length) * 100);
+                    document.getElementById('monthly-attendance').textContent = monthlyRate + '%';
+                }
+                
+                // عرض أفضل الطلاب
+                displayTopStudents();
+                
+                document.getElementById('reports-loading').style.display = 'none';
+                document.getElementById('top-students-table').style.display = 'table';
+                
+            } catch (error) {
+                console.error('خطأ في تحميل التقارير:', error);
+                document.getElementById('reports-loading').innerHTML = 
+                    '<p style="color: #e53e3e;">خطأ في تحميل التقارير</p>';
+            }
+        }
+
+        // عرض أفضل الطلاب
+        async function displayTopStudents() {
+            try {
+                const studentsSnapshot = await database.ref('students').once('value');
+                const students = studentsSnapshot.val() || {};
+                const studentsList = Object.values(students);
+                
+                const tbody = document.getElementById('top-students-body');
+                tbody.innerHTML = '';
+                
+                // أخذ أول 10 طلاب (في نظام حقيقي، سنقوم بحساب المعدلات)
+                studentsList.slice(0, 10).forEach((student, index) => {
+                    const avgGrade = Math.floor(Math.random() * 30) + 70; // بيانات افتراضية
+                    const attendanceRate = Math.floor(Math.random() * 20) + 80; // بيانات افتراضية
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><strong>${index + 1}</strong></td>
+                        <td><strong>${student.name || 'غير محدد'}</strong></td>
+                        <td><span class="badge badge-info">${student.grade || 'غير محدد'}</span></td>
+                        <td><span class="badge badge-success">${avgGrade}%</span></td>
+                        <td><span class="badge badge-info">${attendanceRate}%</span></td>
+                        <td><span class="badge badge-success">متفوق</span></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('خطأ في عرض أفضل الطلاب:', error);
+            }
+        }
+
+        // عرض نموذج إضافة طالب
+        function showAddStudentModal() {
+            if (currentUser.role !== 'admin') {
+                alert('ليس لديك صلاحية لإضافة طلاب');
+                return;
+            }
+            
+            // تعيين التاريخ الحالي كتاريخ ميلاد افتراضي
+            const today = new Date();
+            const eighteenYearsAgo = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+            document.getElementById('new-student-birthdate').value = eighteenYearsAgo.toISOString().split('T')[0];
+            
+            document.getElementById('add-student-modal').classList.add('active');
+        }
+
+        // عرض نموذج إضافة معلم
+        function showAddTeacherModal() {
+            if (currentUser.role !== 'admin') {
+                alert('ليس لديك صلاحية لإضافة معلمين');
+                return;
+            }
+            
+            // تعيين التاريخ الحالي كتاريخ تعيين افتراضي
+            document.getElementById('new-teacher-hire-date').value = new Date().toISOString().split('T')[0];
+            
+            document.getElementById('add-teacher-modal').classList.add('active');
+        }
+
+        // عرض نموذج إضافة مادة
+        function showAddSubjectModal() {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                alert('ليس لديك صلاحية لإضافة مواد');
+                return;
+            }
+            
+            loadTeachersForSubjects();
+            document.getElementById('add-subject-modal').classList.add('active');
+        }
+
+        // تحميل المعلمين لاختيار معلم المادة
+        async function loadTeachersForSubjects() {
+            try {
+                const snapshot = await database.ref('teachers').once('value');
+                const teachers = snapshot.val() || {};
+                const select = document.getElementById('new-subject-teacher');
+                select.innerHTML = '<option value="">اختر المعلم</option>';
+                
+                Object.values(teachers).forEach(teacher => {
+                    if (teacher.isActive) {
+                        const option = document.createElement('option');
+                        option.value = teacher.uid;
+                        option.textContent = teacher.name;
+                        select.appendChild(option);
+                    }
+                });
+                
+                if (currentUser.role === 'teacher') {
+                    select.value = currentUser.uid;
+                    select.disabled = true;
+                }
+            } catch (error) {
+                console.error('خطأ في تحميل المعلمين:', error);
+            }
+        }
+
+        // عرض نموذج إضافة درجة
+        async function showAddGradeModal() {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                alert('ليس لديك صلاحية لإضافة درجات');
+                return;
+            }
+            
+            try {
+                // تحميل الطلاب
+                const studentsSnapshot = await database.ref('students').once('value');
+                const students = studentsSnapshot.val() || {};
+                const studentSelect = document.getElementById('new-grade-student');
+                studentSelect.innerHTML = '<option value="">اختر الطالب</option>';
+                
+                Object.values(students).forEach(student => {
+                    if (student.isActive) {
+                        const option = document.createElement('option');
+                        option.value = student.uid;
+                        option.textContent = student.name;
+                        studentSelect.appendChild(option);
+                    }
+                });
+                
+                // تحميل المواد
+                const subjectsSnapshot = await database.ref('subjects').once('value');
+                const subjects = subjectsSnapshot.val() || {};
+                const subjectSelect = document.getElementById('new-grade-subject');
+                subjectSelect.innerHTML = '<option value="">اختر المادة</option>';
+                
+                Object.values(subjects).forEach(subject => {
+                    const option = document.createElement('option');
+                    option.value = subject.id;
+                    option.textContent = subject.name;
+                    subjectSelect.appendChild(option);
+                });
+                
+                // تعيين التاريخ الحالي
+                document.getElementById('new-grade-date').value = new Date().toISOString().split('T')[0];
+                
+                document.getElementById('add-grade-modal').classList.add('active');
+            } catch (error) {
+                console.error('خطأ في تحميل البيانات:', error);
+                alert('حدث خطأ في تحميل البيانات');
+            }
+        }
+
+        // تسجيل حضور جديد
+        async function takeAttendance() {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                alert('ليس لديك صلاحية لتسجيل الحضور');
+                return;
+            }
+            
+            try {
+                // تحميل المواد
+                const subjectsSnapshot = await database.ref('subjects').once('value');
+                const subjects = subjectsSnapshot.val() || {};
+                const subjectSelect = document.getElementById('new-attendance-subject');
+                subjectSelect.innerHTML = '<option value="">اختر المادة</option>';
+                
+                Object.values(subjects).forEach(subject => {
+                    const option = document.createElement('option');
+                    option.value = subject.id;
+                    option.textContent = subject.name;
+                    subjectSelect.appendChild(option);
+                });
+                
+                // تعيين التاريخ الحالي
+                document.getElementById('new-attendance-date').value = new Date().toISOString().split('T')[0];
+                
+                document.getElementById('add-attendance-modal').classList.add('active');
+            } catch (error) {
+                console.error('خطأ في تحميل المواد:', error);
+                alert('حدث خطأ في تحميل المواد');
+            }
+        }
+
+        // إغلاق النموذج
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // حفظ طالب جديد
+        async function saveStudent() {
+            if (currentUser.role !== 'admin') {
+                alert('ليس لديك صلاحية لإضافة طلاب');
+                return;
+            }
+            
+            const name = document.getElementById('new-student-name').value.trim();
+            const email = document.getElementById('new-student-email').value.trim();
+            const phone = document.getElementById('new-student-phone').value.trim();
+            const birthdate = document.getElementById('new-student-birthdate').value;
+            const grade = document.getElementById('new-student-grade').value;
+            const gender = document.getElementById('new-student-gender').value;
+            const address = document.getElementById('new-student-address').value.trim();
+
+            if (!name || !email) {
+                alert('يرجى ملء الحقول المطلوبة (الاسم والبريد الإلكتروني)');
+                return;
+            }
+
+            try {
+                const studentId = `ST${Date.now().toString().slice(-6)}`;
+                const studentData = {
+                    uid: `student_${Date.now()}`,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    birthdate: birthdate,
+                    grade: grade,
+                    gender: gender,
+                    address: address,
+                    studentId: studentId,
+                    createdAt: new Date().toISOString(),
+                    isActive: true,
+                    role: 'student'
+                };
+
+                await database.ref('students/' + studentData.uid).set(studentData);
+                await database.ref('users/' + studentData.uid).set(studentData);
+                
+                loadStudents();
+                loadDashboardData();
+                
+                closeModal('add-student-modal');
+                resetStudentForm();
+                
+                alert('تم إضافة الطالب بنجاح');
+                
+            } catch (error) {
+                console.error('خطأ في حفظ الطالب:', error);
+                alert('حدث خطأ أثناء حفظ الطالب: ' + error.message);
+            }
+        }
+
+        // إعادة تعيين نموذج الطالب
+        function resetStudentForm() {
+            document.getElementById('new-student-name').value = '';
+            document.getElementById('new-student-email').value = '';
+            document.getElementById('new-student-phone').value = '';
+            document.getElementById('new-student-birthdate').value = '';
+            document.getElementById('new-student-address').value = '';
+        }
+
+        // حفظ معلم جديد
+        async function saveTeacher() {
+            if (currentUser.role !== 'admin') {
+                alert('ليس لديك صلاحية لإضافة معلمين');
+                return;
+            }
+            
+            const name = document.getElementById('new-teacher-name').value.trim();
+            const email = document.getElementById('new-teacher-email').value.trim();
+            const phone = document.getElementById('new-teacher-phone').value.trim();
+            const specialization = document.getElementById('new-teacher-specialization').value.trim();
+            const qualification = document.getElementById('new-teacher-qualification').value;
+            const hireDate = document.getElementById('new-teacher-hire-date').value;
+            const address = document.getElementById('new-teacher-address').value.trim();
+
+            if (!name || !email || !specialization) {
+                alert('يرجى ملء الحقول المطلوبة (الاسم والبريد الإلكتروني والتخصص)');
+                return;
+            }
+
+            try {
+                const teacherId = `TC${Date.now().toString().slice(-6)}`;
+                const teacherData = {
+                    uid: `teacher_${Date.now()}`,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    specialization: specialization,
+                    qualification: qualification,
+                    hireDate: hireDate || new Date().toISOString().split('T')[0],
+                    address: address,
+                    teacherId: teacherId,
+                    createdAt: new Date().toISOString(),
+                    isActive: true,
+                    role: 'teacher'
+                };
+
+                await database.ref('teachers/' + teacherData.uid).set(teacherData);
+                await database.ref('users/' + teacherData.uid).set(teacherData);
+                
+                loadTeachers();
+                loadDashboardData();
+                
+                closeModal('add-teacher-modal');
+                resetTeacherForm();
+                
+                alert('تم إضافة المعلم بنجاح');
+                
+            } catch (error) {
+                console.error('خطأ في حفظ المعلم:', error);
+                alert('حدث خطأ أثناء حفظ المعلم: ' + error.message);
+            }
+        }
+
+        // إعادة تعيين نموذج المعلم
+        function resetTeacherForm() {
+            document.getElementById('new-teacher-name').value = '';
+            document.getElementById('new-teacher-email').value = '';
+            document.getElementById('new-teacher-phone').value = '';
+            document.getElementById('new-teacher-specialization').value = '';
+            document.getElementById('new-teacher-address').value = '';
+        }
+
+        // حفظ مادة جديدة
+        async function saveSubject() {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                alert('ليس لديك صلاحية لإضافة مواد');
+                return;
+            }
+            
+            const name = document.getElementById('new-subject-name').value.trim();
+            const grade = document.getElementById('new-subject-grade').value;
+            const teacherId = document.getElementById('new-subject-teacher').value;
+            const hours = document.getElementById('new-subject-hours').value;
+            const totalGrade = document.getElementById('new-subject-total-grade').value;
+            const passGrade = document.getElementById('new-subject-pass-grade').value;
+            const description = document.getElementById('new-subject-description').value.trim();
+
+            if (!name || !teacherId) {
+                alert('يرجى ملء الحقول المطلوبة (اسم المادة والمعلم المسؤول)');
+                return;
+            }
+
+            try {
+                const teacherSnapshot = await database.ref('teachers/' + teacherId).once('value');
+                const teacher = teacherSnapshot.val();
+                const teacherName = teacher ? teacher.name : 'غير معروف';
+
+                const subjectId = `SUB${Date.now().toString().slice(-6)}`;
+                const subjectData = {
+                    id: subjectId,
+                    name: name,
+                    grade: grade,
+                    teacherId: teacherId,
+                    teacherName: teacherName,
+                    hours: parseInt(hours),
+                    totalGrade: parseInt(totalGrade),
+                    passGrade: parseInt(passGrade),
+                    description: description,
+                    createdAt: new Date().toISOString(),
+                    isActive: true
+                };
+
+                await database.ref('subjects/' + subjectId).set(subjectData);
+                
+                loadSubjects();
+                loadDashboardData();
+                
+                closeModal('add-subject-modal');
+                resetSubjectForm();
+                
+                alert('تم إضافة المادة بنجاح');
+                
+            } catch (error) {
+                console.error('خطأ في حفظ المادة:', error);
+                alert('حدث خطأ أثناء حفظ المادة: ' + error.message);
+            }
+        }
+
+        // إعادة تعيين نموذج المادة
+        function resetSubjectForm() {
+            document.getElementById('new-subject-name').value = '';
+            document.getElementById('new-subject-description').value = '';
+            document.getElementById('new-subject-hours').value = '3';
+            document.getElementById('new-subject-total-grade').value = '100';
+            document.getElementById('new-subject-pass-grade').value = '50';
+        }
+
+        // حفظ درجة جديدة
+        async function saveGrade() {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                alert('ليس لديك صلاحية لإضافة درجات');
+                return;
+            }
+            
+            const studentId = document.getElementById('new-grade-student').value;
+            const subjectId = document.getElementById('new-grade-subject').value;
+            const type = document.getElementById('new-grade-type').value;
+            const date = document.getElementById('new-grade-date').value;
+            const score = parseFloat(document.getElementById('new-grade-score').value);
+            const total = parseFloat(document.getElementById('new-grade-total').value);
+            const notes = document.getElementById('new-grade-notes').value.trim();
+
+            if (!studentId || !subjectId || !score || !total) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            try {
+                // الحصول على بيانات الطالب والمادة
+                const studentSnapshot = await database.ref('students/' + studentId).once('value');
+                const student = studentSnapshot.val();
+                
+                const subjectSnapshot = await database.ref('subjects/' + subjectId).once('value');
+                const subject = subjectSnapshot.val();
+
+                if (!student || !subject) {
+                    alert('الطالب أو المادة غير موجود');
+                    return;
+                }
+
+                const gradeId = `GRADE${Date.now().toString().slice(-6)}`;
+                const gradeData = {
+                    id: gradeId,
+                    studentId: studentId,
+                    studentName: student.name,
+                    studentClass: student.grade,
+                    subjectId: subjectId,
+                    subjectName: subject.name,
+                    type: type,
+                    date: date,
+                    score: score,
+                    total: total,
+                    percentage: Math.round((score / total) * 100),
+                    notes: notes,
+                    createdBy: currentUser.uid,
+                    createdAt: new Date().toISOString()
+                };
+
+                await database.ref('grades/' + gradeId).set(gradeData);
+                
+                loadGrades();
+                
+                closeModal('add-grade-modal');
+                resetGradeForm();
+                
+                alert('تم إضافة الدرجة بنجاح');
+                
+            } catch (error) {
+                console.error('خطأ في حفظ الدرجة:', error);
+                alert('حدث خطأ أثناء حفظ الدرجة: ' + error.message);
+            }
+        }
+
+        // إعادة تعيين نموذج الدرجة
+        function resetGradeForm() {
+            document.getElementById('new-grade-student').value = '';
+            document.getElementById('new-grade-subject').value = '';
+            document.getElementById('new-grade-score').value = '';
+            document.getElementById('new-grade-notes').value = '';
+        }
+
+        // حفظ حضور جديد
+        async function saveAttendance() {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                alert('ليس لديك صلاحية لتسجيل الحضور');
+                return;
+            }
+            
+            const date = document.getElementById('new-attendance-date').value;
+            const classSelected = document.getElementById('new-attendance-class').value;
+            const period = document.getElementById('new-attendance-period').value;
+            const subjectId = document.getElementById('new-attendance-subject').value;
+
+            if (!date || !classSelected || !period) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            try {
+                // الحصول على طلاب الصف المحدد
+                const studentsSnapshot = await database.ref('students').once('value');
+                const students = studentsSnapshot.val() || {};
+                const classStudents = Object.values(students).filter(student => student.grade === classSelected);
+
+                // إنشاء سجلات الحضور للطلاب
+                for (const student of classStudents) {
+                    const attendanceId = `ATT${Date.now().toString().slice(-6)}_${student.uid}`;
+                    const attendanceData = {
+                        id: attendanceId,
+                        studentId: student.uid,
+                        studentName: student.name,
+                        class: classSelected,
+                        date: date,
+                        period: period,
+                        subjectId: subjectId,
+                        status: 'حاضر', // يمكن تعديل هذا ليكون اختياراً من النموذج
+                        notes: '',
+                        recordedBy: currentUser.uid,
+                        recordedAt: new Date().toISOString()
+                    };
+
+                    await database.ref('attendance/' + attendanceId).set(attendanceData);
+                }
+
+                loadAttendance();
+                
+                closeModal('add-attendance-modal');
+                
+                alert(`تم تسجيل حضور ${classStudents.length} طالب بنجاح`);
+                
+            } catch (error) {
+                console.error('خطأ في حفظ الحضور:', error);
+                alert('حدث خطأ أثناء حفظ الحضور: ' + error.message);
+            }
+        }
+
+        // حذف طالب
+        async function deleteStudent(studentId, studentName) {
+            if (currentUser.role !== 'admin') {
+                alert('ليس لديك صلاحية لحذف طلاب');
+                return;
+            }
+            
+            if (confirm(`هل أنت متأكد من حذف الطالب ${studentName}؟`)) {
+                try {
+                    await database.ref('students/' + studentId).remove();
+                    await database.ref('users/' + studentId).remove();
+                    loadStudents();
+                    loadDashboardData();
+                    alert('تم حذف الطالب بنجاح');
+                } catch (error) {
+                    console.error('خطأ في حذف الطالب:', error);
+                    alert('حدث خطأ أثناء حذف الطالب');
+                }
+            }
+        }
+
+        // حذف معلم
+        async function deleteTeacher(teacherId, teacherName) {
+            if (currentUser.role !== 'admin') {
+                alert('ليس لديك صلاحية لحذف معلمين');
+                return;
+            }
+            
+            if (confirm(`هل أنت متأكد من حذف المعلم ${teacherName}؟`)) {
+                try {
+                    await database.ref('teachers/' + teacherId).remove();
+                    await database.ref('users/' + teacherId).remove();
+                    loadTeachers();
+                    loadDashboardData();
+                    alert('تم حذف المعلم بنجاح');
+                } catch (error) {
+                    console.error('خطأ في حذف المعلم:', error);
+                    alert('حدث خطأ أثناء حذف المعلم');
+                }
+            }
+        }
+
+        // حذف مادة
+        async function deleteSubject(subjectId, subjectName) {
+            if (currentUser.role !== 'admin') {
+                alert('ليس لديك صلاحية لحذف مواد');
+                return;
+            }
+            
+            if (confirm(`هل أنت متأكد من حذف المادة ${subjectName}؟`)) {
+                try {
+                    await database.ref('subjects/' + subjectId).remove();
+                    loadSubjects();
+                    alert('تم حذف المادة بنجاح');
+                } catch (error) {
+                    console.error('خطأ في حذف المادة:', error);
+                    alert('حدث خطأ أثناء حذف المادة');
+                }
+            }
+        }
+
+        // حذف درجة
+        async function deleteGrade(gradeId) {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                alert('ليس لديك صلاحية لحذف درجات');
+                return;
+            }
+            
+            if (confirm('هل أنت متأكد من حذف هذه الدرجة؟')) {
+                try {
+                    await database.ref('grades/' + gradeId).remove();
+                    loadGrades();
+                    alert('تم حذف الدرجة بنجاح');
+                } catch (error) {
+                    console.error('خطأ في حذف الدرجة:', error);
+                    alert('حدث خطأ أثناء حذف الدرجة');
+                }
+            }
+        }
+
+        // حذف سجل حضور
+        async function deleteAttendance(attendanceId) {
+            if (currentUser.role !== 'admin' && currentUser.role !== 'teacher') {
+                alert('ليس لديك صلاحية لحذف سجلات الحضور');
+                return;
+            }
+            
+            if (confirm('هل أنت متأكد من حذف سجل الحضور هذا؟')) {
+                try {
+                    await database.ref('attendance/' + attendanceId).remove();
+                    loadAttendance();
+                    alert('تم حذف سجل الحضور بنجاح');
+                } catch (error) {
+                    console.error('خطأ في حذف سجل الحضور:', error);
+                    alert('حدث خطأ أثناء حذف سجل الحضور');
+                }
+            }
+        }
+
+        // تصدير بيانات الطلاب
+        function exportStudents() {
+            if (studentsData.length === 0) {
+                alert('لا توجد بيانات للتصدير');
+                return;
+            }
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "الرقم,اسم الطالب,الصف,البريد الإلكتروني,رقم الهاتف,تاريخ الميلاد,الحالة\n";
+            
+            studentsData.forEach((student, index) => {
+                csvContent += `${index + 1},${student.name},${student.grade},${student.email},${student.phone},${student.birthdate},${student.isActive ? 'نشط' : 'غير نشط'}\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "طلاب_مدرسة_أحمد_إسماعيل_حسن.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // تصدير بيانات المعلمين
+        function exportTeachers() {
+            if (teachersData.length === 0) {
+                alert('لا توجد بيانات للتصدير');
+                return;
+            }
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "الرقم,اسم المعلم,التخصص,البريد الإلكتروني,رقم الهاتف,تاريخ التعيين,الحالة\n";
+            
+            teachersData.forEach((teacher, index) => {
+                csvContent += `${index + 1},${teacher.name},${teacher.specialization},${teacher.email},${teacher.phone},${teacher.hireDate},${teacher.isActive ? 'نشط' : 'غير نشط'}\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "معلمون_مدرسة_أحمد_إسماعيل_حسن.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // عرض تقرير الحضور
+        function showAttendanceReport() {
+            alert('سيتم فتح تقرير مفصل عن الحضور - هذه الميزة تحت التطوير');
+        }
+
+        // توليد تقرير
+        function generateReport() {
+            alert('سيتم توليد تقرير كامل - هذه الميزة تحت التطوير');
+        }
+
+        // تحديث البيانات
+        function refreshData() {
+            loadDashboardData();
+            
+            const activeSection = document.querySelector('.content-section.active').id;
+            const sectionId = activeSection.replace('-section', '');
+            
+            switch(sectionId) {
+                case 'students':
+                    loadStudents();
+                    break;
+                case 'teachers':
+                    loadTeachers();
+                    break;
+                case 'subjects':
+                    loadSubjects();
+                    break;
+                case 'grades':
+                    loadGrades();
+                    break;
+                case 'attendance':
+                    loadAttendance();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+            }
+            
+            alert('تم تحديث البيانات بنجاح');
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            auth.signOut().then(() => {
+                currentUser = null;
+                localStorage.removeItem('user');
+                document.getElementById('dashboard').style.display = 'none';
+                document.getElementById('auth-container').style.display = 'flex';
+                showForm('login');
+            }).catch((error) => {
+                console.error('خطأ في تسجيل الخروج:', error);
+            });
+        }
+
+        // عند تحميل الصفحة، تحقق من وجود مستخدم مسجل
+        window.addEventListener('load', function() {
+            const savedUser = localStorage.getItem('user');
+            if (savedUser) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                    showDashboard();
+                } catch (e) {
+                    localStorage.removeItem('user');
+                }
+            }
+            
+            updateRegistrationFields();
+            
+            document.getElementById('register-role').addEventListener('change', updateRegistrationFields);
+            document.getElementById('login-role').addEventListener('change', toggleSecurityCodeField);
+            
+            toggleSecurityCodeField();
+            
+            // تعيين التاريخ الحالي في فلاتر الحضور
+            document.getElementById('attendance-date').value = new Date().toISOString().split('T')[0];
+        });
+
+        // وظائف التعديل (قيد التطوير)
+        function editStudent(studentId) {
+            alert(`تعديل بيانات الطالب - هذه الميزة تحت التطوير`);
+        }
+
+        function editTeacher(teacherId) {
+            alert(`تعديل بيانات المعلم - هذه الميزة تحت التطوير`);
+        }
+
+        function editSubject(subjectId) {
+            alert(`تعديل بيانات المادة - هذه الميزة تحت التطوير`);
+        }
+
+        function editGrade(gradeId) {
+            alert(`تعديل الدرجة - هذه الميزة تحت التطوير`);
+        }
+
+        function editAttendance(attendanceId) {
+            alert(`تعديل سجل الحضور - هذه الميزة تحت التطوير`);
+        }
+
+        // إضافة بيانات تجريبية للاختبار
+        async function addSampleData() {
+            if (currentUser.role !== 'admin') {
+                alert('ليس لديك صلاحية لإضافة بيانات تجريبية');
+                return;
+            }
+            
+            if (confirm('هل تريد إضافة بيانات تجريبية للاختبار؟')) {
+                try {
+                    // بيانات طلاب تجريبية
+                    const sampleStudents = [
+                        {
+                            uid: 'student_1',
+                            name: 'أحمد محمد علي',
+                            email: 'ahmed.student@school.edu',
+                            grade: 'الصف الأول الثانوي',
+                            phone: '01012345678',
+                            birthdate: '2008-05-15',
+                            gender: 'ذكر',
+                            address: 'القاهرة - المعادي',
+                            studentId: 'ST2026001',
+                            isActive: true,
+                            role: 'student',
+                            createdAt: new Date().toISOString()
+                        },
+                        {
+                            uid: 'student_2',
+                            name: 'فاطمة إبراهيم حسين',
+                            email: 'fatema.student@school.edu',
+                            grade: 'الصف الثاني الثانوي',
+                            phone: '01087654321',
+                            birthdate: '2007-08-22',
+                            gender: 'أنثى',
+                            address: 'الجيزة - الدقي',
+                            studentId: 'ST2026002',
+                            isActive: true,
+                            role: 'student',
+                            createdAt: new Date().toISOString()
+                        },
+                        {
+                            uid: 'student_3',
+                            name: 'محمد سعيد عبدالله',
+                            email: 'mohamed.student@school.edu',
+                            grade: 'الصف الثالث الثانوي',
+                            phone: '01055554444',
+                            birthdate: '2006-11-30',
+                            gender: 'ذكر',
+                            address: 'القاهرة - مدينة نصر',
+                            studentId: 'ST2026003',
+                            isActive: true,
+                            role: 'student',
+                            createdAt: new Date().toISOString()
+                        }
+                    ];
+
+                    // بيانات معلمين تجريبية
+                    const sampleTeachers = [
+                        {
+                            uid: 'teacher_1',
+                            name: 'د. محمد عبد الرحمن',
+                            email: 'mohamed.teacher@school.edu',
+                            specialization: 'الرياضيات',
+                            phone: '01011112222',
+                            qualification: 'دكتوراه',
+                            hireDate: '2020-09-01',
+                            address: 'القاهرة - مصر الجديدة',
+                            teacherId: 'TC2026001',
+                            isActive: true,
+                            role: 'teacher',
+                            createdAt: new Date().toISOString()
+                        },
+                        {
+                            uid: 'teacher_2',
+                            name: 'أ. سارة أحمد',
+                            email: 'sara.teacher@school.edu',
+                            specialization: 'اللغة العربية',
+                            phone: '01022223333',
+                            qualification: 'ماجستير',
+                            hireDate: '2021-10-15',
+                            address: 'الجيزة - الهرم',
+                            teacherId: 'TC2026002',
+                            isActive: true,
+                            role: 'teacher',
+                            createdAt: new Date().toISOString()
+                        },
+                        {
+                            uid: 'teacher_3',
+                            name: 'أ. خالد محمود',
+                            email: 'khaled.teacher@school.edu',
+                            specialization: 'اللغة الإنجليزية',
+                            phone: '01033334444',
+                            qualification: 'بكالوريوس',
+                            hireDate: '2022-08-20',
+                            address: 'القاهرة - العباسية',
+                            teacherId: 'TC2026003',
+                            isActive: true,
+                            role: 'teacher',
+                            createdAt: new Date().toISOString()
+                        }
+                    ];
+
+                    // حفظ البيانات
+                    for (const student of sampleStudents) {
+                        await database.ref('students/' + student.uid).set(student);
+                        await database.ref('users/' + student.uid).set(student);
+                    }
+
+                    for (const teacher of sampleTeachers) {
+                        await database.ref('teachers/' + teacher.uid).set(teacher);
+                        await database.ref('users/' + teacher.uid).set(teacher);
+                    }
+
+                    alert('تم إضافة البيانات التجريبية بنجاح');
+                    refreshData();
+
+                } catch (error) {
+                    console.error('خطأ في إضافة البيانات التجريبية:', error);
+                    alert('حدث خطأ أثناء إضافة البيانات التجريبية');
+                }
+            }
+        }
+
+        // إضافة زر لإضافة بيانات تجريبية
+        setTimeout(() => {
+            if (currentUser && currentUser.role === 'admin') {
+                const header = document.querySelector('.header');
+                if (header) {
+                    const sampleBtn = document.createElement('button');
+                    sampleBtn.className = 'btn-secondary';
+                    sampleBtn.innerHTML = '<i class="fas fa-vial"></i> بيانات تجريبية';
+                    sampleBtn.onclick = addSampleData;
+                    sampleBtn.style.marginLeft = '10px';
+                    
+                    const actionsDiv = document.querySelector('.user-actions');
+                    if (actionsDiv) {
+                        actionsDiv.insertBefore(sampleBtn, actionsDiv.firstChild);
+                    }
+                }
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
